@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paus Penjelajah Laut - Seni Melayu Kelas 1</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:"Trebuchet MS","Comic Sans MS",system-ui,sans-serif;background:linear-gradient(#0a4f86,#052a4d 60%,#031a33) fixed;color:#fff;min-height:100vh}
+.scr{display:none;max-width:780px;margin:0 auto;padding:10px}.scr.on{display:block}
+.card{background:linear-gradient(#fff,#e2f5ff);color:#12385a;border-radius:24px;padding:14px;box-shadow:0 8px 0 #1b6aa0,0 14px 24px #0006;margin:12px 0}
+h1{margin:6px 0;font-size:clamp(1.6rem,6vw,2.4rem);text-align:center;color:#ffd24a;text-shadow:0 3px 0 #b5480a,0 6px 10px #0006}
+.btn{font:inherit;font-weight:800;font-size:1.15rem;border:0;border-radius:18px;padding:12px 22px;color:#fff;background:linear-gradient(#ffb347,#ff7b1c);box-shadow:0 5px 0 #b5480a,inset 0 2px 0 #ffd9a8;cursor:pointer;margin:6px 4px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b5480a}.btn:disabled{filter:grayscale(1);opacity:.5}
+.btn.g{background:linear-gradient(#5fe08a,#1fae55);box-shadow:0 5px 0 #0e7a38,inset 0 2px 0 #b8ffd0}
+.go{display:block;margin:10px auto 0}
+input.t{width:100%;font:inherit;font-size:1.2rem;padding:12px;border-radius:14px;border:3px solid #7cc8f0;margin:6px 0;color:#12385a}
+#err{color:#d6204f;font-weight:800;min-height:1.3em;text-align:center}
+#hud{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-weight:800}
+#hud span{background:#0b3d6b;border-radius:14px;padding:6px 12px;box-shadow:inset 0 2px 0 #3f8fd0}
+#bar{height:12px;border-radius:8px;background:#0b3d6b;margin:8px 0;overflow:hidden}#bar i{display:block;height:100%;width:0;background:linear-gradient(#ffe27a,#ffa41c);transition:width 1s}
+#sea{position:relative;height:250px;border-radius:24px;overflow:hidden;background:linear-gradient(#6fdcff,#1c8fd1 35%,#0a4a85 75%,#06284d);box-shadow:inset 0 0 40px #0008,0 8px 0 #0b3d6b}
+.ray{position:absolute;top:-20px;width:60px;height:200px;background:linear-gradient(#ffffff55,#fff0);transform:skewX(-20deg);animation:rs 6s ease-in-out infinite alternate}@keyframes rs{to{opacity:.3;transform:skewX(-20deg) translateX(40px)}}
+.bub{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#bff3ff66);animation:rise 6s linear infinite}@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-270px);opacity:0}}
+#world{position:absolute;left:0;top:0;height:100%;width:600%;transition:transform 1.3s ease-in-out}
+#world:after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:linear-gradient(#f0d49a,#b8935a)}
+.d{position:absolute;font-size:40px;filter:drop-shadow(0 3px 2px #0006)}
+#whale{position:absolute;left:15%;top:6px;width:clamp(80px,22vw,120px);transition:left .45s,top 1.3s ease-in-out;z-index:3}
+#whale svg{display:block;width:100%;filter:drop-shadow(0 6px 6px #0005);animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(6px) rotate(2deg)}}
+#whale.chomp svg{animation:chomp .3s 2}@keyframes chomp{50%{transform:scale(1.18)}}
+#whale.bonk{animation:shake .25s 6}@keyframes shake{25%{transform:translate(-6px,3px) rotate(-6deg)}75%{transform:translate(6px,-3px) rotate(6deg)}}
+#stars{display:none;position:absolute;right:-2px;top:-22px;width:56px;height:56px;animation:spin 1s linear infinite}#stars span{position:absolute;left:20px;top:20px;transform:rotate(var(--r)) translateY(-24px);font-size:20px}@keyframes spin{to{transform:rotate(360deg)}}
+#fish,#obst{position:absolute;left:50%;font-size:34px;z-index:2;transition:top 1.3s ease-in-out}#fish{animation:sw 1.4s ease-in-out infinite alternate}@keyframes sw{to{transform:translateX(8px)}}
+#fish.pop{animation:pop .4s forwards}@keyframes pop{to{transform:scale(0) rotate(90deg);opacity:0}}
+#obst{display:none;font-size:56px}#obst.in{display:block;animation:grow .3s}@keyframes grow{from{transform:scale(0)}}
+.df{display:none;position:absolute;font-size:34px;z-index:2;animation:sway 1s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-14deg) translateY(0)}to{transform:rotate(14deg) translateY(-16px)}}
+#sea.party .df{display:block}#sea.party #fish,#sea.party #obst{display:none!important}
+#sea.party #whale{left:calc(50% - 55px);top:70px!important;animation:dance .8s ease-in-out infinite}@keyframes dance{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg) translateY(-20px)}}
+#bn{position:fixed;left:50%;top:38%;z-index:9;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:#ffd24a;color:#7a3b00;font-weight:900;font-size:1.6rem;padding:16px 28px;border-radius:26px;box-shadow:0 8px 0 #b5480a;text-align:center}
+#bn.on{animation:bn 1.8s}@keyframes bn{15%,80%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0}}
+#qh{display:flex;align-items:center;gap:12px;margin-bottom:6px}#qe{font-size:clamp(44px,12vw,64px);line-height:1;background:#fff;border-radius:20px;padding:6px 10px;border:3px solid #ffd24a;filter:drop-shadow(0 4px 0 #0002)}
+#qt{font-size:clamp(1.05rem,3.6vw,1.35rem);font-weight:800}#ins{font-size:.9rem;color:#2a7bb5;font-weight:700;margin:2px 0 6px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;margin:8px 0;padding:11px;border-radius:16px;border:3px solid #7cc8f0;background:#fff;font:inherit;font-weight:700;color:#12385a;font-size:1.05rem;text-align:left;cursor:pointer;box-shadow:0 4px 0 #7cc8f0}
+.opt b{min-width:32px;height:32px;border-radius:50%;background:#ffd24a;display:grid;place-items:center}.opt.on{background:#fff2b8;border-color:#ffb300}.opt.on b{background:#2ecc71;color:#fff}
+.lock{pointer-events:none;opacity:.85}
+.kp{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:8px}.kp button{font:inherit;font-weight:800;padding:9px 0;border-radius:10px;border:0;background:#cfeeff;color:#12385a;box-shadow:0 3px 0 #7cc8f0}
+.mt{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:38px;touch-action:none;user-select:none;margin:8px 0;align-items:center}
+.ml,.ch{position:relative;border:3px solid #7cc8f0;border-radius:16px;padding:10px;font-weight:700;display:flex;align-items:center;gap:8px;background:#fff}.ml{background:#fff6cc;border-color:#ffb300;font-size:1.05rem;flex-wrap:wrap}.ml>span{flex:1 1 100px}
+.mr{display:flex;flex-direction:column;gap:12px}.ch.sel{background:#d8ffd6;border-color:#2ecc71}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%;background:#ff4f81;border:3px solid #fff;top:50%;margin-top:-11px;box-shadow:0 2px 4px #0005}.ml .dot{right:-13px}.ch .dot{left:-13px;background:#2ecc71}
+.mt svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fbk{margin-top:10px;padding:10px;border-radius:14px;font-weight:800;text-align:center}.fbk.ok{background:#d8ffd6;color:#0e7a38}.fbk.no{background:#ffe0e6;color:#b3173f}
+#fb{text-align:center}#endc{text-align:center;color:#12385a}#endc h2{margin:4px 0;font-size:1.8rem}#endc .big{font-size:2.6rem;font-weight:900;color:#ff7b1c}
+.paper{background:#fffdf3;color:#5a3b00;border:12px double #d9a400;border-radius:12px;padding:18px;text-align:center;margin:10px 0}.paper h1{font-size:2.6rem;letter-spacing:4px}.paper h2{font-size:2.2rem;margin:6px 0;color:#0a4f86;border-bottom:3px dotted #d9a400;display:inline-block;padding:0 24px}.paper p{margin:6px 0;font-size:1.1rem}.paper svg{width:130px}.sc{font-size:1.5rem;font-weight:900;color:#0a4f86}
+@page{size:A4 landscape;margin:8mm}@media print{body{background:#fff}.np,#start,#game{display:none!important}#cert{display:block!important;padding:0}.paper{margin:0}}
+@media(prefers-reduced-motion:reduce){.bub,.ray{animation:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="wg" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#8fe0ff"/><stop offset=".55" stop-color="#2a9be0"/><stop offset="1" stop-color="#1450a3"/></radialGradient></defs></svg>
+<div id="bn"></div>
+
+<div id="start" class="scr on"><h1>🐳 Paus Penjelajah Laut</h1>
+<div class="card" style="text-align:center"><div id="stw" style="width:150px;margin:auto"></div>
+<p style="font-weight:800;font-size:1.15rem;margin:4px">Seni Melayu Kelas 1 SD<br><small>Asal Usul Sungai Jodoh, Pantun, dan Tari Lenggang Patah Sembilan</small></p>
+<input id="nm" class="t" placeholder="Namamu" maxlength="30" autocomplete="off"><input id="kl" class="t" placeholder="Kelasmu (contoh: 1A)" maxlength="10" autocomplete="off">
+<div id="err"></div><button class="btn" id="go0">🌊 Mulai Berenang</button>
+<p style="font-size:.95rem">Jawab benar: Paus makan ikan 🐟. Jawab salah: Paus menabrak terumbu karang atau kapal karam dan pusing 😵. Kamu punya 5 nyawa ❤️</p></div></div>
+
+<div id="game" class="scr">
+<div id="hud"><span id="lvl"></span><span id="hrt"></span><span id="scr"></span></div><div id="bar"><i></i></div>
+<div id="sea"><div id="world"></div>
+<div id="whale"><svg viewBox="0 0 130 84"><path d="M34 44C20 46 8 40 6 22 18 24 26 30 34 38z" fill="#2a8ad8"/><path d="M34 48C22 56 12 66 10 76 24 74 34 64 40 54z" fill="#2a8ad8"/><ellipse cx="74" cy="44" rx="50" ry="31" fill="url(#wg)"/><path d="M42 56C60 70 98 70 120 50 112 66 92 74 70 73 56 72 46 66 42 56z" fill="#e9f9ff"/><ellipse cx="80" cy="24" rx="22" ry="7" fill="#fff" opacity=".35" transform="rotate(-10 80 24)"/><path d="M70 56q-6 16-22 18 4-12 14-20z" fill="#1f78c8"/><circle cx="104" cy="36" r="9" fill="#fff"/><circle cx="106" cy="37" r="5.5" fill="#1d2b53"/><circle cx="108" cy="34" r="2" fill="#fff"/><circle cx="111" cy="50" r="5" fill="#ff8fb1" opacity=".6"/><path d="M112 54q-8 7-18 3" stroke="#123" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M86 14q-6-10 0-14 6 4 0 14z" fill="#bff3ff"/></svg>
+<div id="stars"><span style="--r:0deg">⭐</span><span style="--r:120deg">⭐</span><span style="--r:240deg">⭐</span></div></div>
+<div id="fish">🐟</div><div id="obst"></div></div>
+<div class="card" id="qcard"><div id="qh"><div id="qe"></div><div id="qt"></div></div><div id="ins"></div><div id="ans"></div><div id="fb"></div></div>
+<div class="card" id="endc" style="display:none"></div></div>
+
+<div id="cert" class="scr"><div class="paper"><h1>SERTIFIKAT</h1><p>Penghargaan Permainan Seni Melayu Kelas 1 SD</p><p>diberikan kepada</p><h2 id="cn"></h2><p>Kelas <b id="ck"></b></p><div id="cw" style="margin:auto;width:130px"></div>
+<p>telah berhasil membawa Ikan Paus sampai ke taman terumbu karang yang indah dan menyelesaikan 50 soal Seni Melayu: Kisah Asal Usul Sungai Jodoh, Pantun Anak Melayu, dan Tari Lenggang Patah Sembilan.</p>
+<p class="sc">Nilai: <span id="cs"></span> / 100 &nbsp; (<span id="cp"></span>)</p><p id="cd"></p></div>
+<div class="np" style="text-align:center"><button class="btn g" onclick="window.print()">🖨️ Cetak Sertifikat</button><button class="btn" onclick="show('#game')">⬅ Kembali</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const show=id=>document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on','#'+s.id==id));
+const LV=['Sangat Mudah','Mudah','Sedang','Sulit'],LL=[1,1,2,2,2,3,3,3,4,4],sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const MC=[['🐍👩','Siapakah nama perempuan baik hati dalam cerita Asal Usul Sungai Jodoh?',['Siti Mayang','Mah Bongsu','Mak Piah'],1],
+['🐍🩹','Apa yang ditemukan Mah Bongsu ketika sedang mencari ikan?',['Ular yang terluka','Burung yang terbang','Kucing yang tidur'],0],
+['❤️🐍','Apa yang dilakukan Mah Bongsu kepada ular yang terluka?',['Mengusirnya','Membiarkannya','Merawatnya dengan baik'],2],
+['🌳🌊','Cerita Mah Bongsu dan ular menjadi asal-usul nama ....',['Sungai Jodoh','Gunung Daik','Laut Merah'],0],
+['🎤','Pantun dibaca dengan suara yang ....',['Tidak jelas','Jelas dan santun','Berteriak keras'],1],
+['🧒📚👩‍🏫','Pantun tentang rajin belajar mengajarkan kita untuk ....',['Bermain sepanjang hari','Malas membaca buku','Rajin mencari ilmu'],2],
+['👋😊','Jika bertemu teman, kita sebaiknya ....',['Mengucapkan salam','Berpaling muka','Mengejek teman'],0],
+['💃','Tari Lenggang Patah Sembilan merupakan salah satu tari ....',['Bali','Melayu','Jawa'],1],
+['🧍','Gerak dasar tari Lenggang Patah Sembilan yang dilakukan dengan tubuh tegap disebut ....',['Langkah pelan','Lenggang tangan','Berdiri tegak'],2],
+['💃🤝','Saat menari bersama teman, kita harus ....',['Saling mendorong','Menjaga jarak','Saling mengejek'],1]];
+const MU=[['🐍❤️','Sikap baik Mah Bongsu dalam cerita adalah ....',['Rajin bekerja','Menolong ular yang terluka','Suka menolong orang lain','Suka menyakiti hewan'],[0,1,2]],
+['🌟','Pesan baik dari cerita Sungai Jodoh adalah ....',['Kita harus saling menyayangi.','Kita harus menolong dengan tulus.','Kita boleh bersikap serakah.','Kita harus bersyukur.'],[0,1,3]],
+['📖','Pantun anak Melayu dibaca dengan cara ....',['Suara jelas','Santun','Mengikuti irama','Berteriak sekeras-kerasnya'],[0,1,2]],
+['🌷📚🦷','Pantun anak Melayu mengajarkan kita untuk ....',['Rajin belajar','Menjaga kebersihan gigi','Menjaga taman','Merusak tanaman'],[0,1,2]],
+['🤝','Sikap baik kepada teman adalah ....',['Menolong teman','Mengucapkan salam','Mengejek teman','Berbicara dengan santun'],[0,1,3]],
+['👏','Ketika membaca pantun sambil menepuk pola, kita harus ....',['Mengikuti irama','Menepuk dengan tertib','Menepuk terlalu keras','Mendengarkan guru'],[0,1,3]],
+['💃','Tari Lenggang Patah Sembilan memiliki gerakan yang ....',['Lembut','Teratur','Kasar','Mengikuti irama'],[0,1,3]],
+['🧍💃','Tiga gerak dasar Tari Lenggang Patah Sembilan adalah ....',['Berdiri tegak','Lenggang tangan','Langkah pelan','Berlari cepat'],[0,1,2]],
+['🤸','Sebelum menari, kita melakukan pemanasan seperti ....',['Tarik napas','Putar bahu','Rentang tangan','Langsung berlari kencang'],[0,1,2]],
+['💃😊','Sikap yang baik ketika menari adalah ....',['Menjaga jarak','Tidak mendorong teman','Mengikuti arahan guru','Mengganggu teman'],[0,1,2]]];
+const FI=[['🐍👩','Nama perempuan yang merawat ular dalam cerita Sungai Jodoh adalah ....',['Mah Bongsu','Bongsu']],['❤️🐍','Mah Bongsu merawat ular yang sedang ....',['Terluka','Luka']],['🌊','Nama sungai dalam cerita tersebut adalah Sungai ....',['Jodoh']],
+['🤝','Kita harus saling menyayangi dan saling ....',['Menolong','Tolong']],['🎤','Pantun dibaca dengan suara yang ....',['Jelas']],['👋','Ketika bertemu teman, kita sebaiknya mengucapkan ....',['Salam']],
+['🦷','Agar gigi sehat, kita harus rajin menggosok ....',['Gigi']],['💃','Tari Lenggang Patah Sembilan adalah tari ....',['Melayu']],['🧍','Salah satu gerak dasar tari adalah berdiri ....',['Tegak']],['💃🤝','Saat menari, kita harus menjaga .... dengan teman.',['Jarak']]];
+const MA=[['🐍❤️','Mah Bongsu merawat ....','Ular terluka','Salam','Irama'],['👋😊','Saat bertemu teman, kita mengucapkan ....','Salam','Busana','Berdiri tegak'],['📚','Anak yang rajin akan suka ....','Membaca buku','Irama','Busana'],
+['🦷','Agar gigi sehat, kita harus ....','Menggosok gigi','Salam','Ular terluka'],['🤝','Jika teman kesulitan, kita harus ....','Menolong','Busana','Irama'],['🧍','Gerak dasar tari dengan tubuh tegap adalah ....','Berdiri tegak','Lenggang tangan','Langkah pelan'],
+['🙌','Gerak tari dengan mengayunkan tangan disebut ....','Lenggang tangan','Berdiri tegak','Langkah pelan'],['👣','Gerakan kaki perlahan disebut ....','Langkah pelan','Lenggang tangan','Berdiri tegak'],['👕','Pakaian yang digunakan dalam tari Melayu disebut ....','Busana','Irama','Salam'],['🎵','Gerakan tari mengikuti ....','Irama','Busana','Langkah pelan']];
+const TF=[['🐍❤️','Mah Bongsu merawat ular yang terluka.',1],['😠','Mah Bongsu suka menyakiti hewan.',0],['🌊','Cerita Mah Bongsu menjadi asal-usul nama Sungai Jodoh.',1],['❤️','Kita tidak perlu menolong orang lain.',0],['🎤','Pantun dibaca dengan suara yang jelas.',1],
+['👋','Kita tidak perlu mengucapkan salam ketika bertemu teman.',0],['📚','Rajin belajar adalah perbuatan baik.',1],['💃','Tari Lenggang Patah Sembilan merupakan tari Melayu.',1],['🧍','Salah satu gerak dasar tari adalah berdiri tegak.',1],['💃','Kita boleh mendorong teman ketika menari.',0]];
+const Q=[];const add=(t,A,f)=>A.forEach((r,k)=>Q.push({t,k,l:LL[k],e:r[0],q:r[1],...f(r)}));
+add('mc',MC,r=>({o:r[2],a:r[3]}));add('mu',MU,r=>({o:r[2],a:r[3]}));add('fi',FI,r=>({a:r[2]}));
+add('ma',MA,r=>{const o=sh([r[2],r[3],r[4]]);return{o,a:o.indexOf(r[2])}});add('tf',TF,r=>({a:!!r[2]}));
+Q.sort((a,b)=>a.l-b.l||a.k-b.k);
+const INS={mc:'Pilih 1 jawaban yang benar',mu:'Centang SEMUA jawaban yang benar',fi:'Ketik jawabanmu',ma:'Tarik garis dari soal ke jawaban yang tepat',tf:'Benar atau salah?'};
+let S={tm:[]},AC;
+const T=(f,ms)=>S.tm.push(setTimeout(f,ms));
+/* suara */
+const tn=(f,t,d,ty,v)=>{const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)};
+const seq=(N,gap,d,ty,v,off=0)=>AC&&N.forEach((f,k)=>tn(f,off+k*gap,d,ty,v));
+const snd=ok=>ok?seq([523,659,784,1047],.1,.25,'triangle',.2):seq([220,185,147,110],.17,.3,'sawtooth',.1);
+const fan=()=>{const m=[523,659,784,1047,784,1047,1175,1047,880,784,880,1047,1319,1047,1319,1568];seq(m,.2,.3,'triangle',.2);seq(m,.2,.3,'triangle',.2,3.6);seq([262,330,392,523],.8,.7,'sine',.15,0);seq([392,494,587,784],.8,.7,'sine',.15,3.6)};
+/* pemandangan */
+const W=$('#world'),em=['🪸','🌿','🪨','🐚','🪸'];
+for(let i=0;i<46;i++){const d=E('span','d',em[i%5]);d.style.left=(i*2.05+Math.random())+'%';d.style.bottom=(14+Math.random()*10)+'px';W.append(d)}
+[18,46,70].forEach((x,k)=>{const d=E('span','d',k==2?'⚓':'🚢');d.style.cssText=`left:${x}%;bottom:10px;font-size:76px;opacity:.9`;W.append(d)});
+for(let i=0;i<14;i++){const d=E('span','d',['🪸','🐚','🪸','⭐','🌿','🪸'][i%6]);d.style.cssText=`left:${84+i}%;bottom:${12+Math.random()*34}px;font-size:${44+Math.random()*16}px`;W.append(d)}
+for(let i=0;i<9;i++){const b=E('i','bub');const z=8+Math.random()*16;b.style.cssText=`left:${Math.random()*96}%;width:${z}px;height:${z}px;animation-delay:${-Math.random()*6}s`;$('#sea').prepend(b)}
+for(let i=0;i<3;i++){const r=E('i','ray');r.style.left=(10+i*32)+'%';$('#sea').prepend(r)}
+['🐠','🐟','🐡','🦑','🐙','🦀','🐬','🐢'].forEach((f,k)=>{const d=E('div','df',f);d.style.cssText=`left:${6+k*11.5}%;top:${k%2?30:150}px;animation-delay:${-k*.17}s`;$('#sea').append(d)});
+$('#stw').append($('#whale svg').cloneNode(true));
+const H=250,setP=p=>{const t=6+p*(H-130);$('#world').style.transform=`translateX(${-p*83.333}%)`;$('#whale').style.top=t+'px';$('#fish').style.top=(t+30)+'px'};
+function bn(t){const b=$('#bn');b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
+/* alur permainan */
+$('#go0').onclick=()=>{const n=$('#nm').value.trim(),k=$('#kl').value.trim();if(!n||!k){$('#err').textContent='Isi nama dan kelas dulu ya!';return}
+S.name=n;S.kls=k;AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();begin()};
+function begin(){S.tm.forEach(clearTimeout);S={...S,tm:[],i:0,lives:5,score:0,ok:0,lv:0};$('#sea').classList.remove('party');$('#qcard').style.display='';$('#endc').style.display='none';setP(0);show('#game');load()}
+function hud(){const q=S.q;$('#lvl').textContent=`Level ${q.l}: ${LV[q.l-1]} (soal ${S.i+1}/${Q.length})`;$('#hrt').textContent='❤️'.repeat(S.lives)+'🖤'.repeat(5-S.lives);$('#scr').textContent='⭐ Skor '+S.score;$('#bar i').style.width=(S.i/Q.length*100)+'%'}
+function load(){const q=S.q=Q[S.i];S.done=false;if(q.l!==S.lv){S.lv=q.l;bn(`Level ${q.l}: ${LV[q.l-1]}`);seq([392,494,587,784],.1,.2,'triangle',.18)}
+const w=$('#whale');w.className='';w.style.left='';$('#stars').style.display='none';$('#fish').className='';$('#obst').className='';setP(S.i/Q.length);
+$('#qh').style.display=q.t=='ma'?'none':'';$('#qe').textContent=q.e;$('#qt').textContent=q.q;$('#ins').textContent=INS[q.t];$('#fb').innerHTML='';const a=$('#ans');a.innerHTML='';a.className='';R[q.t](q,a);hud()}
+const GO=(a,f)=>{const b=E('button','btn go','Jawab ✔');b.disabled=true;b.onclick=f;a.append(b);return b};
+const R={
+mc:(q,a)=>q.o.forEach((o,k)=>{const b=E('button','opt',`<b>${'ABC'[k]}</b>${o}`);b.onclick=()=>fin(k===q.a);a.append(b)}),
+tf:(q,a)=>[['✅','BENAR'],['❌','SALAH']].forEach((x,k)=>{const b=E('button','opt',`<b>${x[0]}</b>${x[1]}`);b.onclick=()=>fin((k==0)===q.a);a.append(b)}),
+mu:(q,a)=>{const s=new Set;q.o.forEach((o,k)=>{const b=E('button','opt',`<b>${'ABCD'[k]}</b>${o}`);b.onclick=()=>{s.has(k)?s.delete(k):s.add(k);b.classList.toggle('on');go.disabled=!s.size};a.append(b)});const go=GO(a,()=>fin([...s].sort().join()==q.a.join()))},
+fi:(q,a)=>{const i=E('input','t');i.maxLength=24;i.placeholder='Ketik jawabanmu di sini...';i.autocomplete='off';i.autocapitalize='off';a.append(i);const kp=E('div','kp');
+[...'QWERTYUIOPASDFGHJKLZXCVBNM','␣','⌫'].forEach(c=>{const b=E('button','',c);b.onclick=()=>{i.value=c=='⌫'?i.value.slice(0,-1):i.value+(c=='␣'?' ':c.toLowerCase());go.disabled=!i.value.trim()};kp.append(b)});
+kp.onpointerdown=e=>e.preventDefault();a.append(kp);const n=s=>s.toLowerCase().replace(/[^a-z ]/g,'').trim(),go=GO(a,()=>fin(q.a.some(x=>n(x)==n(i.value))));
+i.oninput=()=>go.disabled=!i.value.trim();i.onkeydown=e=>{if(e.key=='Enter'&&!go.disabled)go.click()};if(matchMedia('(pointer:fine)').matches)i.focus()},
+ma:(q,a)=>{const bx=E('div','mt',`<div class="ml">${q.e}<span>${q.q}</span><i class="dot"></i></div><div class="mr">${q.o.map(o=>`<div class="ch"><i class="dot"></i>${o}</div>`).join('')}</div><svg><line stroke="#ff4f81" stroke-width="6" stroke-linecap="round"/></svg>`);
+const ln=bx.querySelector('line'),d0=bx.querySelector('.ml .dot'),chs=[...bx.querySelectorAll('.ch')];let arm=0,sel=-1;
+const c=e=>{const r=e.getBoundingClientRect(),b=bx.getBoundingClientRect();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]},rel=e=>{const b=bx.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+const L=(x,y)=>{const[p,r]=c(d0);ln.setAttribute('x1',p);ln.setAttribute('y1',r);ln.setAttribute('x2',x);ln.setAttribute('y2',y)};
+const pick=k=>{sel=k;arm=0;chs.forEach((h,j)=>h.classList.toggle('sel',j==k));L(...c(chs[k].querySelector('.dot')));go.disabled=false};
+bx.onpointerdown=e=>{const t=e.target;if(t.closest('.ml')){arm=1;sel=-1;go.disabled=true;chs.forEach(h=>h.classList.remove('sel'));L(...rel(e))}else if(arm&&t.closest('.ch'))pick(chs.indexOf(t.closest('.ch')))};
+bx.onpointermove=e=>{if(arm&&e.buttons)L(...rel(e))};
+bx.onpointerup=e=>{if(!arm)return;const t=document.elementFromPoint(e.clientX,e.clientY),h=t&&t.closest('.ch');if(h)pick(chs.indexOf(h));else L(...c(d0))};
+a.append(bx);const go=GO(a,()=>fin(sel==q.a));L(...c(d0))}};
+function anim(ok){const w=$('#whale'),f=$('#fish'),o=$('#obst');w.style.left='34%';
+if(ok){T(()=>{f.classList.add('pop');w.classList.add('chomp')},330);T(()=>w.classList.remove('chomp'),950)}
+else{o.textContent=Math.random()<.5?'🪸':'🚢';o.className='in';f.classList.add('pop');T(()=>{w.classList.add('bonk');$('#stars').style.display='block'},300);T(()=>{w.classList.remove('bonk');$('#stars').style.display='none';o.className=''},2000)}
+T(()=>w.style.left='',ok?650:1900)}
+function fin(ok){if(S.done)return;S.done=true;const q=S.q;$('#ans').classList.add('lock');
+const ans=q.t=='mc'||q.t=='ma'?q.o[q.a]:q.t=='tf'?(q.a?'BENAR':'SALAH'):q.t=='mu'?q.a.map(k=>q.o[k]).join(', '):q.a[0];
+if(ok){S.score+=2;S.ok++}else S.lives--;snd(ok);anim(ok);hud();
+$('#fb').innerHTML=ok?'<div class="fbk ok">🎉 Hebat! Jawabanmu benar! Paus makan ikan. +2</div>':`<div class="fbk no">😵 Ups, Paus menabrak! Jawaban yang benar: <b>${ans}</b></div>`;
+const dead=S.lives<=0,last=S.i+1>=Q.length;
+if(dead)T(lose,2400);else{T(()=>{setP((S.i+1)/Q.length);$('#bar i').style.width=((S.i+1)/Q.length*100)+'%'},1000);
+if(last)T(win,2600);else T(()=>{const b=E('button','btn','Lanjut ➜');b.onclick=()=>{S.i++;load()};$('#fb').append(b)},1500)}}
+function endCard(h){$('#qcard').style.display='none';const c=$('#endc');c.style.display='';c.innerHTML=h}
+function lose(){seq([392,330,262,196],.3,.4,'sine',.15);endCard(`<h2>😢 Nyawa habis!</h2><p>Jangan menyerah, ayo coba lagi!</p><p>Skor totalmu</p><div class="big">${S.score} / 100</div><p>${S.ok} soal benar dari ${Q.length}</p><button class="btn" id="re">🔄 Main Lagi</button>`);$('#re').onclick=begin}
+function win(){$('#sea').classList.add('party');fan();setP(1);endCard(`<h2>🏆 Hore, ${S.name} menang!</h2><p>Paus sampai di taman terumbu karang dan menari bersama teman-teman ikan!</p><p>Skor totalmu</p><div class="big">${S.score} / 100</div><p>${S.ok} soal benar dari ${Q.length} · Sisa nyawa ${'❤️'.repeat(S.lives)}</p><button class="btn g" id="ct">🎓 Lihat Sertifikat</button><button class="btn" id="re">🔄 Main Lagi</button>`);$('#re').onclick=begin;$('#ct').onclick=cert}
+function cert(){$('#cn').textContent=S.name;$('#ck').textContent=S.kls;$('#cs').textContent=S.score;$('#cp').textContent=S.score>=90?'Luar Biasa':S.score>=70?'Sangat Baik':'Baik';
+$('#cd').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});$('#cw').innerHTML='';$('#cw').append($('#whale svg').cloneNode(true));show('#cert')}
+</script></body></html>
